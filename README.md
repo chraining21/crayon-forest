@@ -3,6 +3,8 @@
 給 1～3 位老師的小教室用的「招生網站＋線上報名繳費＋LINE 通知家長」。
 「蠟筆森林」是虛構教室，課程、價格、人物都是示範資料。與 AI 協作完成。
 
+線上看（示範模式）：https://crayon-forest.vercel.app ・ 老闆後台：https://crayon-forest.vercel.app/admin
+
 ![介紹圖](marketing/images/slide-01.png)
 
 ## 有什麼

@@ -34,6 +34,7 @@
 ## 部署決定（2026-11-26）
 - GitHub：https://github.com/chraining21/crayon-forest（目前私人，要公開等 Mimi 說）
 - 作品集先不買主機：前台＋後台畫面用示範模式放 Vercel 免費版（Root Directory = web，不需環境變數）；Java 後端只放 GitHub 展示，有付費客人再部署
+- 已上線：https://crayon-forest.vercel.app（2026-11-26 用腳本點過報名全程、三套風格、後台，皆正常）
 - Claude 的 git push 會被安全檢查擋下，推送由 Mimi 自己執行
 
 ## 待 Mimi 決定
