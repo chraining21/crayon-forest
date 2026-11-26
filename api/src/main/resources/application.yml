@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: crayon-forest-api
+  datasource:
+    url: ${DB_URL:jdbc:h2:mem:crayon;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH}
+    username: ${DB_USERNAME:sa}
+    password: ${DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  threads:
+    virtual:
+      enabled: true
+
+server:
+  port: ${PORT:8080}
+  tomcat:
+    basedir: target/tomcat
+
+app:
+  # 前台網址：CORS 與綠界付款完成導回用
+  frontend-url: ${FRONTEND_URL:http://localhost:3210}
+  # 後端對外網址：綠界背景通知要打得到（本機測試可用 ngrok 之類的通道）
+  public-url: ${PUBLIC_URL:http://localhost:8080}
+  payment-due-days: 3
+  admin:
+    username: ${ADMIN_USERNAME:admin}
+    # 沒設定時，啟動會產生一組隨機密碼並印在 log（只適合本機示範）
+    password: ${ADMIN_PASSWORD:}
+  jwt:
+    # 至少 32 字元；沒設定時每次啟動隨機產生
+    secret: ${JWT_SECRET:}
+  ecpay:
+    # 預設值是綠界官方文件公開的「測試」商店，不是真的商店，不會扣款
+    merchant-id: ${ECPAY_MERCHANT_ID:3002607}
+    hash-key: ${ECPAY_HASH_KEY:pwFHCqoQZGmho4w6}
+    hash-iv: ${ECPAY_HASH_IV:EkRm7iFT261dpevs}
+    action-url: ${ECPAY_ACTION_URL:https://payment-stage.ecpay.com.tw/Cashier/AioCheckOut/V5}
+  line:
+    # 沒設定 token 時只寫紀錄、不真的發送
+    channel-access-token: ${LINE_CHANNEL_ACCESS_TOKEN:}
+    channel-secret: ${LINE_CHANNEL_SECRET:}
+    api-base: https://api.line.me

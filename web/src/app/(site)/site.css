@@ -1,0 +1,827 @@
+/* ============ 頁首 ============ */
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 60;
+  padding: 10px 16px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 8px;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.site-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+  gap: 16px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+}
+
+.menu-toggle {
+  min-width: 44px;
+  padding: 6px 10px;
+}
+
+.site-nav {
+  display: none;
+}
+
+.site-nav[data-open="true"] {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: grid;
+  gap: 4px;
+  padding: 12px 20px 20px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--hairline);
+  box-shadow: var(--shadow);
+}
+
+.site-nav a:not(.btn) {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.site-nav .btn {
+  margin-top: 8px;
+}
+
+@media (min-width: 860px) {
+  .menu-toggle {
+    display: none;
+  }
+
+  .site-nav,
+  .site-nav[data-open="true"] {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .site-nav .btn {
+    margin-top: 0;
+  }
+
+  .site-nav a:not(.btn):hover {
+    color: var(--primary);
+  }
+}
+
+/* ============ 主視覺 ============ */
+
+.hero {
+  padding-block: 40px 24px;
+}
+
+.hero-grid {
+  display: grid;
+  gap: 24px;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  line-height: 1.2;
+}
+
+.hero h1 .underline {
+  width: min(300px, 80%);
+  height: 18px;
+}
+
+.hero-lead {
+  margin-top: 16px;
+  font-size: 1.125rem;
+  max-width: 24em;
+}
+
+.hero-facts {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  color: var(--ink-soft);
+}
+
+.hero-facts li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-facts li::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--deco-1);
+}
+
+.hero-facts li:nth-child(2)::before {
+  background: var(--deco-2);
+}
+
+.hero-facts li:nth-child(3)::before {
+  background: var(--deco-3);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.hero-art {
+  width: min(100%, 360px);
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding-block: 72px 48px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1.15fr 1fr;
+    gap: 48px;
+  }
+
+  .hero-art {
+    width: 100%;
+    max-width: 420px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-art {
+    animation: easel-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes easel-in {
+    from {
+      opacity: 0.4;
+      transform: translateY(12px) rotate(-2deg);
+    }
+  }
+}
+
+.announcement {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 14px 20px;
+  margin-top: 8px;
+  background: color-mix(in srgb, var(--deco-3) 22%, var(--card));
+}
+
+.announcement strong {
+  flex-shrink: 0;
+  color: var(--primary-deep);
+}
+
+/* ============ 課程 ============ */
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.chip {
+  min-height: 44px;
+  padding: 6px 18px;
+  border: 2px solid var(--hairline);
+  border-radius: 999px;
+  background: var(--card);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.chip:hover {
+  border-color: var(--line);
+}
+
+.chip[aria-pressed="true"],
+.chip[aria-checked="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.course-grid,
+.teacher-grid,
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 24px;
+}
+
+@media (min-width: 700px) {
+  .course-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1000px) {
+  .course-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.course-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.course-art {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: color-mix(in srgb, var(--paper-deep) 60%, var(--card));
+  border-bottom: 2px solid var(--hairline);
+}
+
+.course-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 22px 22px;
+  flex: 1;
+}
+
+.course-body h3 {
+  font-size: 1.375rem;
+}
+
+.course-body .tag {
+  align-self: flex-start;
+}
+
+.course-meta {
+  margin: 4px 0 0;
+  display: grid;
+  gap: 2px;
+  font-size: 0.9375rem;
+}
+
+.course-meta div {
+  display: flex;
+  gap: 12px;
+}
+
+.course-meta dt {
+  width: 3em;
+  flex-shrink: 0;
+  color: var(--ink-soft);
+}
+
+.course-meta dd {
+  margin: 0;
+}
+
+.course-meta .few {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.course-meta .full {
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+
+.course-foot {
+  margin-top: auto;
+  padding-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px dashed var(--hairline);
+}
+
+.course-foot strong {
+  font-size: 1.125rem;
+}
+
+.course-foot [aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ============ 老師 ============ */
+
+@media (min-width: 700px) {
+  .teacher-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.teacher-card {
+  display: flex;
+  gap: 18px;
+  padding: 24px;
+}
+
+.teacher-face {
+  width: 80px;
+  height: 80px;
+  flex-shrink: 0;
+}
+
+.teacher-card h3 {
+  font-size: 1.375rem;
+}
+
+.teacher-bio {
+  margin-block: 10px;
+  max-width: 34em;
+}
+
+/* ============ 三步驟 ============ */
+
+.steps {
+  counter-reset: step;
+}
+
+@media (min-width: 768px) {
+  .steps {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.steps li {
+  counter-increment: step;
+  padding: 24px;
+}
+
+.steps h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.25rem;
+  margin-bottom: 8px;
+}
+
+.steps h3::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-family: var(--font-noto), sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+/* ============ 交通 ============ */
+
+.visit {
+  padding: 24px;
+  display: grid;
+  gap: 20px;
+}
+
+.visit dl {
+  margin: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.visit dt {
+  font-weight: 700;
+}
+
+.visit dd {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.visit .btn {
+  justify-self: start;
+}
+
+@media (min-width: 768px) {
+  .visit {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    padding: 32px;
+  }
+
+  .visit dl {
+    grid-template-columns: repeat(3, auto);
+    gap: 32px;
+  }
+}
+
+/* ============ 手機底部報名鈕 ============ */
+
+.mobile-cta {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  border-top: 1px solid var(--hairline);
+}
+
+.mobile-cta .btn {
+  width: 100%;
+}
+
+@media (min-width: 860px) {
+  .mobile-cta {
+    display: none;
+  }
+}
+
+/* ============ 頁尾 ============ */
+
+.site-footer {
+  padding-block: 40px 120px;
+  border-top: 1px solid var(--hairline);
+}
+
+.footer-grid {
+  display: grid;
+  gap: 20px;
+}
+
+.footer-name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+
+.footer-meta {
+  display: grid;
+  gap: 6px;
+}
+
+@media (min-width: 768px) {
+  .site-footer {
+    padding-bottom: 48px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-meta {
+    text-align: right;
+  }
+}
+
+/* ============ 報名精靈 ============ */
+
+.enroll-wrap {
+  max-width: 680px;
+}
+
+.enroll-title {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+.progress {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  font-size: 0.875rem;
+}
+
+.progress li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.progress .dot {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--hairline);
+  background: var(--card);
+  font-weight: 700;
+}
+
+.progress [data-state="current"] {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.progress [data-state="current"] .dot {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.progress [data-state="done"] .dot {
+  border-color: var(--deco-1);
+  background: color-mix(in srgb, var(--deco-1) 20%, var(--card));
+}
+
+.panel {
+  display: grid;
+  gap: 22px;
+  padding: 24px 20px;
+}
+
+@media (min-width: 600px) {
+  .panel {
+    padding: 32px;
+  }
+}
+
+.panel h2 {
+  font-size: 1.625rem;
+}
+
+.panel h2:focus {
+  outline: none;
+}
+
+.panel > .muted {
+  margin-top: -12px;
+}
+
+fieldset.field {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+fieldset.field legend {
+  padding: 0;
+  margin-bottom: 8px;
+}
+
+.age-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 8px;
+}
+
+.option-list {
+  display: grid;
+  gap: 8px;
+}
+
+.option-grid {
+  display: grid;
+  gap: 8px;
+}
+
+@media (min-width: 560px) {
+  .option-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 56px;
+  padding: 12px 14px;
+  border: 2px solid var(--hairline);
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.option:hover {
+  border-color: color-mix(in srgb, var(--ink) 40%, transparent);
+}
+
+.option:has(input:checked) {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 6%, #fff);
+}
+
+.option:has(input:focus-visible) {
+  outline: 3px solid var(--deco-2);
+  outline-offset: 2px;
+}
+
+.option[data-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.option input {
+  width: 20px;
+  height: 20px;
+  margin: 3px 0 0;
+  flex-shrink: 0;
+  accent-color: var(--primary);
+}
+
+.option > span {
+  display: grid;
+  gap: 2px;
+}
+
+.option-tile > span {
+  gap: 4px;
+}
+
+.option-tile .num {
+  font-size: 1.0625rem;
+}
+
+[role="radiogroup"][aria-invalid="true"],
+.option-list[aria-invalid="true"],
+.option-grid[aria-invalid="true"] {
+  outline: 2px dashed var(--danger);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.panel-actions .btn-primary {
+  margin-left: auto;
+}
+
+.total-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 14px 20px calc(14px + env(safe-area-inset-bottom));
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 14px 14px 0 0;
+}
+
+.total-bar .muted {
+  color: color-mix(in srgb, var(--paper) 78%, transparent);
+}
+
+.total-bar strong {
+  font-size: 1.375rem;
+}
+
+.summary {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.summary div {
+  display: flex;
+  gap: 16px;
+}
+
+.summary dt {
+  width: 3em;
+  flex-shrink: 0;
+  color: var(--ink-soft);
+}
+
+.summary dd {
+  margin: 0;
+}
+
+.receipt {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.receipt th {
+  text-align: left;
+  font-weight: 400;
+}
+
+.receipt td {
+  text-align: right;
+}
+
+.receipt th,
+.receipt td {
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--hairline);
+}
+
+.receipt tfoot th,
+.receipt tfoot td {
+  border-bottom: 0;
+  padding-top: 12px;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.agree {
+  background: transparent;
+}
+
+.gateway-badge {
+  justify-self: start;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--deco-2) 20%, var(--card));
+  font-weight: 700;
+}
+
+.gateway-amount {
+  font-size: 2.25rem;
+  font-weight: 700;
+}
+
+/* LINE 訊息示意（中性灰綠，不仿冒官方介面） */
+
+.line-mock {
+  padding: 16px;
+  border-radius: 16px;
+  background: #e9eef2;
+  color: #1f2a33;
+}
+
+.line-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.line-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--deco-1);
+}
+
+.line-bubble {
+  white-space: pre-line;
+  max-width: 30em;
+  padding: 12px 16px;
+  border-radius: 4px 16px 16px 16px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+}

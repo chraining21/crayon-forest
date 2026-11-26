@@ -1,0 +1,173 @@
+import type { ClassroomInfo, Course, Enrollment, Teacher } from "./types";
+
+// 示範資料：虛構教室，地址、電話、老師經歷都是假的。
+
+export const seedTeachers: Teacher[] = [
+  {
+    id: "t1",
+    name: "小樹老師",
+    title: "幼兒美術、黏土",
+    bio: "教幼兒美術 8 年（示範資料）。喜歡先陪孩子玩顏色，再慢慢學工具。",
+  },
+  {
+    id: "t2",
+    name: "雲朵老師",
+    title: "水彩、素描、創意拼貼",
+    bio: "美術系畢業，教兒童水彩 6 年（示範資料）。相信每一張「畫錯」的畫都有它的故事。",
+  },
+];
+
+// 價格是「示範價格」，只為了讓計價互動看得出效果，畫面上會標示，不是真實報價。
+const tuition = (prefix: string, base: number) => [
+  { id: `${prefix}-p8`, name: "一期 8 堂", lessons: 8, price: base * 8 - base },
+  { id: `${prefix}-p4`, name: "短期 4 堂", lessons: 4, price: Math.round((base * 3.75) / 10) * 10 },
+  { id: `${prefix}-p1`, name: "單堂體驗", lessons: 1, price: base },
+];
+
+const materials = (prefix: string, price: number) => [
+  { id: `${prefix}-a1`, name: "整期材料包", price },
+];
+
+export const seedCourses: Course[] = [
+  {
+    id: "c1",
+    name: "小手玩色彩",
+    summary: "用手指、海綿、蠟筆認識顏色，大膽塗、不怕髒。",
+    ageGroup: "toddler",
+    teacherId: "t1",
+    schedule: "每週六 10:00–11:00",
+    capacity: 8,
+    enrolled: 5,
+    plans: tuition("c1", 450),
+    addOns: materials("c1", 300),
+    art: "crayon",
+    published: true,
+  },
+  {
+    id: "c2",
+    name: "黏土小動物",
+    summary: "捏、搓、壓，做出自己的動物朋友，練習手指的小肌肉。",
+    ageGroup: "toddler",
+    teacherId: "t1",
+    schedule: "每週三 16:30–17:30",
+    capacity: 8,
+    enrolled: 8,
+    plans: tuition("c2", 450),
+    addOns: materials("c2", 350),
+    art: "clay",
+    published: true,
+  },
+  {
+    id: "c3",
+    name: "水彩小旅行",
+    summary: "每堂畫一個地方：海邊、森林、夜市，學會讓顏色在紙上散開。",
+    ageGroup: "kids",
+    teacherId: "t2",
+    schedule: "每週六 14:00–15:30",
+    capacity: 10,
+    enrolled: 6,
+    plans: tuition("c3", 560),
+    addOns: materials("c3", 400),
+    art: "watercolor",
+    published: true,
+  },
+  {
+    id: "c4",
+    name: "觀察素描",
+    summary: "從一顆蘋果開始，練習看光、看影子，畫出真的樣子。",
+    ageGroup: "kids",
+    teacherId: "t2",
+    schedule: "每週五 18:30–20:00",
+    capacity: 10,
+    enrolled: 3,
+    plans: tuition("c4", 560),
+    addOns: materials("c4", 250),
+    art: "sketch",
+    published: true,
+  },
+  {
+    id: "c5",
+    name: "創意拼貼工坊",
+    summary: "剪報紙、貼布料、加上畫筆，把生活裡的東西變成作品。",
+    ageGroup: "kids",
+    teacherId: "t1",
+    schedule: "每週日 10:00–11:30",
+    capacity: 10,
+    enrolled: 9,
+    plans: tuition("c5", 560),
+    addOns: materials("c5", 400),
+    art: "collage",
+    published: true,
+  },
+];
+
+export const seedInfo: ClassroomInfo = {
+  address: "台中市示範區蠟筆路 88 號 2 樓（虛構地址）",
+  phone: "04-0000-0000（示範）",
+  lineUrl: "",
+  hours: "週三至週五 14:00–20:30，週六日 9:30–17:30（示範）",
+  announcement: "",
+};
+
+export const seedEnrollments: Enrollment[] = [
+  {
+    id: "e1001",
+    createdAt: "2026-11-20T10:12:00+08:00",
+    parentName: "王小姐（示範）",
+    phone: "09xx-xxx-001",
+    childName: "小安",
+    childAge: 5,
+    courseId: "c1",
+    planId: "c1-p8",
+    addOnIds: ["c1-a1"],
+    siblingDiscount: false,
+    total: 0,
+    status: "paid",
+    lineNotified: true,
+  },
+  {
+    id: "e1002",
+    createdAt: "2026-11-21T19:40:00+08:00",
+    parentName: "陳先生（示範）",
+    phone: "09xx-xxx-002",
+    childName: "可可",
+    childAge: 9,
+    courseId: "c3",
+    planId: "c3-p4",
+    addOnIds: [],
+    siblingDiscount: true,
+    total: 0,
+    status: "pending",
+    lineNotified: true,
+  },
+  {
+    id: "e1003",
+    createdAt: "2026-11-02T08:05:00+08:00",
+    parentName: "林太太（示範）",
+    phone: "09xx-xxx-003",
+    childName: "豆豆",
+    childAge: 10,
+    courseId: "c5",
+    planId: "c5-p8",
+    addOnIds: ["c5-a1"],
+    siblingDiscount: false,
+    total: 0,
+    status: "overdue",
+    lineNotified: true,
+  },
+  {
+    id: "e1004",
+    createdAt: "2026-10-28T15:30:00+08:00",
+    parentName: "張先生（示範）",
+    phone: "09xx-xxx-004",
+    childName: "米米",
+    childAge: 6,
+    courseId: "c2",
+    planId: "c2-p1",
+    addOnIds: [],
+    siblingDiscount: false,
+    total: 0,
+    status: "refunded",
+    lineNotified: true,
+  },
+];

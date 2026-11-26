@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>課程教室方案｜介紹圖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;700;900&display=block" rel="stylesheet">
+<style>
+  :root {
+    --paper: #fbf6ec; --paper-deep: #f3ead7; --card: #fffdf8; --ink: #3b2f2a; --soft: #6b5b52;
+    --crayon: #c2461f; --leaf: #5b8c3a; --sky: #4a90c2; --sun: #e8a33d;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #ddd; font-family: "Noto Sans TC", sans-serif; color: var(--ink); }
+  .slide {
+    width: 1080px; height: 1350px; position: relative; overflow: hidden;
+    background: var(--paper); padding: 96px 88px; display: flex; flex-direction: column; gap: 40px;
+    margin-bottom: 40px;
+  }
+  .slide::before { content: ""; position: absolute; inset: 0; opacity: .5; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .label { font-weight: 700; font-size: 30px; color: var(--crayon); letter-spacing: .04em; }
+  h1, h2 { font-family: "Huninn", "Noto Sans TC", sans-serif; font-weight: 400; line-height: 1.25; }
+  h1 { font-size: 92px; }
+  h2 { font-size: 72px; }
+  .lead { font-size: 36px; line-height: 1.6; color: var(--soft); max-width: 22em; }
+  .scribble { display: block; width: 360px; height: 22px; margin-top: 14px; }
+  .phone { width: 340px; border-radius: 44px; border: 10px solid var(--ink); overflow: hidden; background: #fff;
+    box-shadow: 0 24px 48px rgb(59 47 42 / .18); flex-shrink: 0; }
+  .phone img { display: block; width: 100%; }
+  .phone.lg { width: 420px; }
+  .row { display: flex; gap: 32px; align-items: flex-end; justify-content: center; flex: 1; }
+  .browser { border-radius: 20px; border: 6px solid var(--ink); overflow: hidden; box-shadow: 0 24px 48px rgb(59 47 42 / .18); background: #fff; }
+  .browser img { display: block; width: 100%; }
+  .points { display: grid; gap: 22px; font-size: 34px; line-height: 1.5; }
+  .points li { list-style: none; display: flex; gap: 18px; }
+  .points li::before { content: ""; width: 18px; height: 18px; border-radius: 50%; background: var(--leaf); margin-top: 17px; flex-shrink: 0; }
+  .points li:nth-child(2)::before { background: var(--sky); }
+  .points li:nth-child(3)::before { background: var(--sun); }
+  .points li:nth-child(4)::before { background: var(--crayon); }
+  .split { display: grid; grid-template-columns: 1fr 420px; gap: 56px; align-items: center; flex: 1; }
+  .foot { position: absolute; left: 88px; right: 88px; bottom: 48px; display: flex; justify-content: space-between;
+    font-size: 24px; color: var(--soft); }
+  .tag { display: inline-block; padding: 6px 22px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 26px; font-weight: 700; }
+  .themes { display: flex; gap: 28px; justify-content: center; align-items: flex-start; flex: 1; }
+  .themes figure { display: grid; gap: 18px; justify-items: center; }
+  .themes figcaption { font-size: 30px; font-weight: 700; }
+  .machine { display: grid; gap: 20px; font-size: 30px; }
+  .state { display: inline-flex; align-items: center; justify-content: center; min-width: 150px; padding: 14px 24px; border-radius: 999px; font-weight: 900; }
+  .s-pending { background: #fbeed3; color: #7a4d06; }
+  .s-paid { background: #e6f0dd; color: #33561f; }
+  .s-overdue { background: #f9dfdb; color: #9b2317; }
+  .s-refund { background: #e8e6e3; color: #4f4a45; }
+  .flow { display: flex; align-items: center; gap: 14px; }
+  .arrow { color: var(--soft); font-size: 30px; }
+  .arrow small { display: block; font-size: 20px; text-align: center; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; flex: 1; align-content: center; }
+  .stat { background: var(--card); border: 3px solid var(--ink); border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px; padding: 40px 36px; }
+  .stat strong { display: block; font-family: "Huninn", sans-serif; font-weight: 400; font-size: 64px; color: var(--crayon); line-height: 1.1; }
+  .stat span { display: block; margin-top: 12px; font-size: 28px; line-height: 1.5; color: var(--soft); }
+  .menu { display: grid; gap: 24px; flex: 1; align-content: center; }
+  .menu div { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; font-size: 38px;
+    padding-bottom: 20px; border-bottom: 3px dashed rgb(59 47 42 / .25); }
+  .menu small { font-size: 26px; color: var(--soft); }
+</style>
+</head>
+<body>
+
+<!-- 1 封面 -->
+<section class="slide" id="s1">
+  <p class="label">課程教室方案 · 示範作品</p>
+  <h1 style="font-size:84px">小教室的招生、收費、<br>通知，一次搞定
+    <svg class="scribble" viewBox="0 0 360 22" preserveAspectRatio="none"><path d="M4 14c40-8 74-6 112-3s68 5 104-2 74-8 136-2" fill="none" stroke="#5b8c3a" stroke-width="8" stroke-linecap="round"/></svg>
+  </h1>
+  <p class="lead">給 1～3 位老師的才藝、美術、手作教室：招生網站、線上報名繳費、LINE 通知家長。</p>
+  <div class="row">
+    <div class="phone lg"><img src="shots/home-crayon.png" alt=""></div>
+  </div>
+  <p style="font-size:24px;color:var(--soft);margin-top:-16px">示範教室「蠟筆森林」為虛構 · 與 AI 協作完成</p>
+</section>
+
+<!-- 2 招生頁 + 三種風格 -->
+<section class="slide" id="s2">
+  <p class="label">模組 1　招生頁</p>
+  <h2>同一套網站，<br>三種風格任你挑</h2>
+  <p class="lead">家長從 LINE、IG 點進來，用手機就看得懂課程、年紀、名額。</p>
+  <div class="themes">
+    <figure><div class="phone"><img src="shots/home-crayon.png" alt=""></div><figcaption>蠟筆畫</figcaption></figure>
+    <figure><div class="phone"><img src="shots/home-storybook.png" alt=""></div><figcaption>森林繪本</figcaption></figure>
+    <figure><div class="phone"><img src="shots/home-kraft.png" alt=""></div><figcaption>手作本</figcaption></figure>
+  </div>
+</section>
+
+<!-- 3 報名精靈 -->
+<section class="slide" id="s3">
+  <p class="label">模組 2　線上報名</p>
+  <div class="split">
+    <div style="display:grid;gap:40px">
+      <h2>報名像點手搖飲</h2>
+      <ul class="points">
+        <li>先選孩子幾歲，只顯示能上的班</li>
+        <li>一期、短期、單堂體驗，方案自由加</li>
+        <li>材料包、手足 9 折，總額當場跳</li>
+        <li>額滿自動關閉，不會超收</li>
+      </ul>
+    </div>
+    <div class="phone lg"><img src="shots/enroll-plan.png" alt=""></div>
+  </div>
+</section>
+
+<!-- 4 金流 + 狀態機 -->
+<section class="slide" id="s4">
+  <p class="label">模組 3　線上繳費</p>
+  <h2>付款接綠界，<br>誰繳了一眼就知道</h2>
+  <div class="split">
+    <div class="machine">
+      <div class="flow"><span class="state s-pending">待繳</span><span class="arrow">→<small>付款成功</small></span><span class="state s-paid">已繳</span></div>
+      <div class="flow"><span class="state s-pending">待繳</span><span class="arrow">→<small>過了期限</small></span><span class="state s-overdue">逾期</span></div>
+      <div class="flow"><span class="state s-overdue">逾期</span><span class="arrow">→<small>晚點補繳</small></span><span class="state s-paid">已繳</span></div>
+      <div class="flow"><span class="state s-paid">已繳</span><span class="arrow">→<small>老闆退費</small></span><span class="state s-refund">已退費</span></div>
+      <p style="font-size:28px;line-height:1.6;color:var(--soft);margin-top:12px">狀態只能照規則走，<br>同一筆不會被收兩次錢。</p>
+    </div>
+    <div class="phone lg"><img src="shots/enroll-receipt.png" alt=""></div>
+  </div>
+</section>
+
+<!-- 5 LINE -->
+<section class="slide" id="s5">
+  <p class="label">模組 4　LINE 家長通知</p>
+  <div class="split">
+    <div style="display:grid;gap:40px">
+      <h2>不用另裝 App，<br>通知直接到 LINE</h2>
+      <ul class="points">
+        <li>報名成功、收到款項</li>
+        <li>繳費到期提醒</li>
+        <li>退費完成通知</li>
+        <li>用教室自己的 LINE 官方帳號發送</li>
+      </ul>
+    </div>
+    <div class="phone lg"><img src="shots/enroll-done.png" alt=""></div>
+  </div>
+</section>
+
+<!-- 6 後台 -->
+<section class="slide" id="s6">
+  <p class="label">模組 5　老闆後台</p>
+  <h2>開新課、改價錢，<br>自己來就好</h2>
+  <p class="lead">像賣家後台一樣上架課程、方案、加購和名額，存檔後前台馬上更新。</p>
+  <div class="browser"><img src="shots/admin-course-edit.png" alt=""></div>
+  <div class="browser" style="margin-top:-8px"><img src="shots/admin-enrollments.png" alt="" style="height:260px;object-fit:cover;object-position:top"></div>
+</section>
+
+<!-- 7 品質 -->
+<section class="slide" id="s7">
+  <p class="label">看不到的地方</p>
+  <h2>跟錢有關的事，<br>測過才算數</h2>
+  <div class="stats">
+    <div class="stat"><strong>200 搶 10</strong><span>200 人同時報名 10 個名額，剛好 10 人成功</span></div>
+    <div class="stat"><strong>只入帳 1 次</strong><span>同一筆付款通知同時來 50 次，也只記一次</span></div>
+    <div class="stat"><strong>25 項</strong><span>自動化測試全部通過，含綠界官方檢查碼範例</span></div>
+    <div class="stat"><strong>防亂猜</strong><span>付款通知驗簽章與金額，登入與報名都有次數限制</span></div>
+  </div>
+  <div class="foot"><span>Java Spring Boot 後端 · Next.js 前端</span><span>與 AI 協作完成</span></div>
+</section>
+
+<!-- 8 方案菜單 -->
+<section class="slide" id="s8">
+  <p class="label">課程教室方案</p>
+  <h2>需要什麼，<br>就加什麼</h2>
+  <div class="menu">
+    <div><span>基本版<br><small>招生頁、師資、線上報名、綠界繳費、報名成功通知、分享預覽圖</small></span></div>
+    <div><span>＋ LINE 家長通知</span><small>上課、繳費提醒</small></div>
+    <div><span>＋ 繳費狀態後台</span><small>已繳、逾期一頁看完</small></div>
+    <div><span>＋ 續班提醒</span><small>堂數快用完時提醒（規劃中）</small></div>
+    <div><span>＋ 轉換追蹤</span><small>GA4、Meta Pixel（規劃中）</small></div>
+  </div>
+  <p class="lead">價格依需求報價，歡迎私訊詢問。</p>
+</section>
+
+</body>
+</html>

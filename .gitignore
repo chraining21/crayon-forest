@@ -1,0 +1,8 @@
+.m2repo/
+.tmp/
+.scratch/
+api/target/
+api/application-local.yml
+api/src/main/resources/application-local.yml
+*.log
+.tools/
