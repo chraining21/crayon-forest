@@ -31,15 +31,18 @@
 - [x] README.md
 - [x] 測試報告（Claude Doc）：https://claude.ai/artifact/7CzbMehn1tcvFhnEeUFgmK
 
+## 部署決定（2026-11-26）
+- GitHub：https://github.com/chraining21/crayon-forest（目前私人，要公開等 Mimi 說）
+- 作品集先不買主機：前台＋後台畫面用示範模式放 Vercel 免費版（Root Directory = web，不需環境變數）；Java 後端只放 GitHub 展示，有付費客人再部署
+- Claude 的 git push 會被安全檢查擋下，推送由 Mimi 自己執行
+
 ## 待 Mimi 決定
-- 部署位置（要花錢）：前端可放 Vercel／GitHub Pages（示範模式），後端需要主機＋PostgreSQL
-- 要不要推上 GitHub、設成公開 repo
+- 要不要把 repo 改成公開
 - LINE 官方帳號：要用的話需要 Mimi 自己申請 Messaging API channel，再把 token 填進環境變數
-- 介紹影片是 webm；IG 若要 mp4 需要轉檔工具（例如 ffmpeg，要另外安裝）
-- 價格、聯絡方式（介紹圖最後一張是【待填】）
+- 介紹影片是 webm；IG 若要 mp4 需要轉檔工具。2026-11-26 查過這台電腦沒有 ffmpeg
 
 ## 已知事項
-- 價格是標示「示範價」的假數字
+- 價格是標示「示範價」的假數字；地址、電話、老師經歷已填明顯標示的假資料
 - 「續班提醒」「轉換追蹤（GA4／Meta Pixel）」還沒做，介紹圖標為規劃中
 - 綠界真實付款流程（跳轉到綠界頁、背景通知打回來）需要對外網址才能端到端測；目前用簽好章的模擬通知測過
 - 寫到 E 槽以外的地方：npm 在 C 槽的預設快取（第一次 npm install 時），以及前期幾張截圖放在 Claude 的暫存資料夾；之後的快取、暫存都改放 E:\crayon-forest\.tmp

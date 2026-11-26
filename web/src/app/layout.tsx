@@ -30,8 +30,15 @@ const iansui = Iansui({
   preload: false,
 });
 
+// 分享預覽圖要用完整網址：自己設定的網址 > Vercel 自動提供的正式網址 > 本機
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(siteUrl),
   title: { default: `${brand.name}｜4～12 歲小班美術課`, template: `%s｜${brand.shortName}` },
   description: brand.description,
   openGraph: {
