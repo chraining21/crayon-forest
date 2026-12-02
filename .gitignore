@@ -6,3 +6,7 @@ api/application-local.yml
 api/src/main/resources/application-local.yml
 *.log
 .tools/
+
+# 本機密碼設定，任何位置都不要進 git
+application-local.yml
+**/application-local.yml

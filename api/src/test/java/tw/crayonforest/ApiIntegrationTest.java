@@ -289,6 +289,18 @@ class ApiIntegrationTest {
                 Integer.class, token)).isEqualTo(1);
     }
 
+    /** 2026-12-02 實際串綠界測試環境時發現：綠界送來的 Accept 不是 text/plain，被回 406，入帳失敗。 */
+    @Test
+    void notify_acceptsWhateverAcceptHeaderEcpaySends() throws Exception {
+        String token = enrollToken(newCourse("KIDS", 5, 1200, 0));
+        String tradeNo = checkoutTradeNo(token);
+
+        mvc.perform(form(notifyParams(tradeNo, "1200", "1")).header("Accept", "application/json"))
+                .andExpect(status().isOk())
+                .andExpect(content().string("1|OK"));
+        assertThat(statusOf(token)).isEqualTo("PAID");
+    }
+
     @Test
     void notify_rejectsBadSignatureWrongAmountAndUnknownOrder() throws Exception {
         String token = enrollToken(newCourse("KIDS", 5, 1200, 0));

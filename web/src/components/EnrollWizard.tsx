@@ -8,6 +8,7 @@ import { money, quote, SIBLING_RATE } from "@/lib/pricing";
 import { ApiError, remote, submitToGateway } from "@/lib/remote";
 import { api, REMOTE, useDB } from "@/lib/store";
 import type { AgeGroup, Enrollment } from "@/lib/types";
+import { useUnsavedWarning } from "@/lib/useUnsavedWarning";
 import { seatsLeft } from "./HomeSections";
 
 type Step = "age" | "course" | "parent" | "confirm" | "paying" | "done";
@@ -43,6 +44,8 @@ export function EnrollWizard() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [enrollment, setEnrollment] = useState<Enrollment | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  // 填到一半要離開時提醒；付款中和完成後就不擋
+  useUnsavedWarning(step === "course" || step === "parent" || step === "confirm");
   const formRef = useRef<HTMLDivElement>(null);
 
 
@@ -66,7 +69,7 @@ export function EnrollWizard() {
   function fail(errs: Record<string, string>) {
     setErrors(errs);
     requestAnimationFrame(() => {
-      const first = formRef.current?.querySelector<HTMLElement>("[aria-invalid='true']");
+      const first = formRef.current?.querySelector<HTMLElement>("[aria-invalid='true'], [data-invalid='true']");
       first?.focus();
     });
   }
@@ -175,13 +178,12 @@ export function EnrollWizard() {
           <p className="muted">我們會只列出這個年紀能上的班。</p>
           <fieldset className="field">
             <legend className="label">年紀</legend>
-            <div className="age-grid" role="radiogroup" aria-invalid={!!errors.age} aria-describedby={errors.age ? "age-err" : undefined} tabIndex={errors.age ? -1 : undefined}>
+            <div className="age-grid" role="group" aria-label="年紀" data-invalid={!!errors.age} aria-describedby={errors.age ? "age-err" : undefined} tabIndex={errors.age ? -1 : undefined}>
               {AGES.map((a) => (
                 <button
                   key={a}
                   type="button"
-                  role="radio"
-                  aria-checked={childAge === a}
+                  aria-pressed={childAge === a}
                   className="chip age-chip num"
                   onClick={() => setChildAge(a)}
                 >
@@ -196,6 +198,7 @@ export function EnrollWizard() {
             <label htmlFor="childName">孩子的名字或暱稱</label>
             <input
               id="childName"
+              name="childName"
               className="input"
               value={childName}
               onChange={(e) => setChildName(e.target.value)}
@@ -325,6 +328,7 @@ export function EnrollWizard() {
             <label htmlFor="parentName">家長姓名</label>
             <input
               id="parentName"
+              name="parentName"
               className="input"
               value={parentName}
               onChange={(e) => setParentName(e.target.value)}
@@ -339,13 +343,14 @@ export function EnrollWizard() {
             <label htmlFor="phone">手機號碼</label>
             <input
               id="phone"
+              name="phone"
               className="input num"
               type="tel"
               inputMode="tel"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               autoComplete="tel"
-              placeholder="0912-345-678"
+              placeholder="例如 0912-345-678…"
               maxLength={12}
               aria-invalid={!!errors.phone}
               aria-describedby={errors.phone ? "phone-err" : "phone-hint"}

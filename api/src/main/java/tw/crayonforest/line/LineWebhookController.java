@@ -9,6 +9,8 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -28,6 +30,7 @@ import tw.crayonforest.enrollment.EnrollmentService;
 @RestController
 class LineWebhookController {
 
+    private static final Logger log = LoggerFactory.getLogger(LineWebhookController.class);
     private static final Pattern BIND = Pattern.compile("綁定\\s*(\\d{6})");
 
     private final AppProperties.Line props;
@@ -50,6 +53,9 @@ class LineWebhookController {
     ResponseEntity<Void> webhook(@RequestHeader(value = "X-Line-Signature", required = false) String signature,
                                  @RequestBody String body) {
         if (!validSignature(body, signature)) {
+            // 只記「有沒有設定」，不記金鑰本身
+            log.warn("LINE webhook rejected: bad signature (secret configured: {}, header present: {})",
+                    props.channelSecret() != null && !props.channelSecret().isBlank(), signature != null);
             return ResponseEntity.status(401).build();
         }
         JsonNode root = json.readTree(body);
@@ -62,7 +68,13 @@ class LineWebhookController {
             Matcher m = BIND.matcher(ev.path("message").path("text").asString());
             // 綁定碼只有 6 位數：每個 LINE 帳號每小時最多試 5 次，避免被亂猜
             if (!userId.isBlank() && m.find() && limiter.tryAcquire("bind:" + userId, 5, 3_600_000)) {
-                enrollments.bindLine(m.group(1), userId).ifPresent(e -> notifier.send(e, "BOUND"));
+                boolean bound = enrollments.bindLine(m.group(1), userId).map(e -> {
+                    notifier.send(e, "BOUND");
+                    return true;
+                }).isPresent();
+                log.info("LINE bind attempt: {}", bound ? "bound" : "code not found or already bound");
+            } else {
+                log.info("LINE text message ignored (not a bind command)");
             }
         }
         return ResponseEntity.ok().build();

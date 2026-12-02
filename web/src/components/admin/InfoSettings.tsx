@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { api, useDB } from "@/lib/store";
 import type { ClassroomInfo } from "@/lib/types";
+import { useUnsavedWarning } from "@/lib/useUnsavedWarning";
 
 const fields: { key: keyof ClassroomInfo; label: string; hint?: string; long?: boolean; max: number }[] = [
   { key: "announcement", label: "最新公告", hint: "例：「颱風天停課，補課時間另行通知」。留空就不顯示。", long: true, max: 100 },
@@ -22,6 +23,7 @@ function InfoForm({ info }: { info: ClassroomInfo }) {
   const [form, setForm] = useState<ClassroomInfo>(info);
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
+  useUnsavedWarning(JSON.stringify(form) !== JSON.stringify(info) && !saved);
 
   function save(e: React.FormEvent) {
     e.preventDefault();

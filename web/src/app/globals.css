@@ -74,7 +74,27 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* 黏在上下的頁首和報名鈕不要蓋住鍵盤聚焦的元素 */
   scroll-padding-top: 80px;
+  scroll-padding-bottom: 96px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a,
+input,
+select,
+label {
+  touch-action: manipulation;
+}
+
+h1,
+h2,
+h3,
+p,
+dd,
+td {
+  overflow-wrap: anywhere;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -452,7 +472,7 @@ textarea.input {
   background: var(--paper-deep);
 }
 
-.theme-option[aria-checked="true"] {
+.theme-option[aria-pressed="true"] {
   border-color: var(--primary);
 }
 

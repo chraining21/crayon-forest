@@ -51,7 +51,7 @@ export function ThemeSwitcher() {
       <div
         id="theme-panel"
         className="card theme-switch-panel"
-        role="radiogroup"
+        role="group"
         aria-label="網站風格"
         hidden={!open}
       >
@@ -60,8 +60,7 @@ export function ThemeSwitcher() {
           <button
             key={t.id}
             type="button"
-            role="radio"
-            aria-checked={current === t.id}
+            aria-pressed={current === t.id}
             className="theme-option"
             onClick={() => pick(t.id)}
           >

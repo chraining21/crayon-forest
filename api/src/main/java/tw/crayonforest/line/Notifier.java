@@ -60,10 +60,13 @@ class Notifier {
         String text = message(e, kind);
         if (text == null || e.getLineUserId() == null || !line.enabled()) {
             n.status = Notification.Status.SKIPPED;
+            log.info("LINE push skipped for enrollment {} {} (bound: {}, token configured: {})",
+                    e.getId(), kind, e.getLineUserId() != null, line.enabled());
         } else {
             try {
                 line.push(e.getLineUserId(), text, n.retryKey);
                 n.status = Notification.Status.SENT;
+                log.info("LINE push sent: enrollment {} {}", e.getId(), kind);
             } catch (RuntimeException ex) {
                 n.status = Notification.Status.FAILED;
                 n.error = truncate(ex.getMessage());

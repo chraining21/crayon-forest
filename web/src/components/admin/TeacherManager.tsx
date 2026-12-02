@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { api, useDB } from "@/lib/store";
 import type { Teacher } from "@/lib/types";
+import { useUnsavedWarning } from "@/lib/useUnsavedWarning";
 
 export function TeacherManager() {
   const { teachers, courses } = useDB();
@@ -10,6 +11,7 @@ export function TeacherManager() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const nameRef = useRef<HTMLInputElement>(null);
+  useUnsavedWarning(draft !== null);
 
   function edit(t: Teacher) {
     setError("");

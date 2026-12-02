@@ -18,8 +18,8 @@
 - [x] fe Step 1 定風格
 - [x] fe Step 2 PRODUCT.md、DESIGN.md
 - [x] fe Step 3 前台＋後台畫面（web/）
-- [~] fe Step 4 上線前檢查：impeccable 偵測 0 項、lint／build 通過；web-design-guidelines 完整檢查還沒跑
-- [ ] fe Step 5 打磨（impeccable polish）
+- [x] fe Step 4 上線前檢查（2026-11-30 web-design-guidelines）：修了單選鈕語意、手機黏底按鈕蓋住焦點、長字斷行、觸控延遲、表單自動填入、未存檔離開提醒；lint 0、build 通過
+- [x] fe Step 5 打磨：沒有再改視覺；已知小問題是後端模式載入時會先閃一下示範課程（作品集用示範模式，不受影響）
 - [x] be Step 1～2 BRIEF.md、API.md
 - [x] be Step 3 實作（api/）
 - [x] be Step 4 測試：25 個全過
@@ -37,7 +37,20 @@
 - 已上線：https://crayon-forest.vercel.app（2026-11-26 用腳本點過報名全程、三套風格、後台，皆正常）
 - Claude 的 git push 會被安全檢查擋下，推送由 Mimi 自己執行
 
+## 真實串接（2026-12-02）
+- 綠界測試環境、LINE 官方帳號都實際試通（cloudflared 臨時網址，工具在 .tools/）
+- 修了綠界通知 406 問題（新增測試，共 26 個）；LINE 設定檔放錯位置＋secret 填錯，已修；.gitignore 改成任何位置的 application-local.yml 都擋
+- LINE 設定檔位置：E:\crayon-forest\api\application-local.yml（後端啟動要帶 SPRING_PROFILES_ACTIVE=local）
+- 本機試接用的資料庫在 .tmp/h2（檔案版，重開不會消失）
+- 給 Mimi 的步驟一律寫完整檔案路徑＋確認方法（她回饋過）；她用 cmd 不是 PowerShell，指令要給 cmd 寫法
+
+## 之後怎麼接手（2026-12-02）
+- 原本的對話太長（78 萬 token），之後每件新工作開新對話，先讀這份 PROGRESS.md
+- 踩坑短影音：交接在 `marketing/pitfalls-video/HANDOFF.md`，已請協調者開新 thread
+- 網站還可以做的：綁定 LINE 時補發付款通知、前端 CSP、續班提醒、GA4／Meta Pixel、repo 改公開
+
 ## 待 Mimi 決定
+- 先付款後綁定時，付款成功通知不會補發：要不要在綁定成功時補發
 - 要不要把 repo 改成公開
 - LINE 官方帳號：要用的話需要 Mimi 自己申請 Messaging API channel，再把 token 填進環境變數
 - 介紹影片是 webm；IG 若要 mp4 需要轉檔工具。2026-11-26 查過這台電腦沒有 ffmpeg

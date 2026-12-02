@@ -5,6 +5,7 @@ import { ageGroups } from "@/lib/brand";
 import { money } from "@/lib/pricing";
 import { api, useDB } from "@/lib/store";
 import type { Course } from "@/lib/types";
+import { useUnsavedWarning } from "@/lib/useUnsavedWarning";
 
 const arts: { id: Course["art"]; label: string }[] = [
   { id: "crayon", label: "蠟筆" },
@@ -40,6 +41,7 @@ export function CourseManager() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [notice, setNotice] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
+  useUnsavedWarning(draft !== null);
 
   function edit(c: Course) {
     setErrors({});

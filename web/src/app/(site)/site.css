@@ -242,8 +242,7 @@
   border-color: var(--line);
 }
 
-.chip[aria-pressed="true"],
-.chip[aria-checked="true"] {
+.chip[aria-pressed="true"] {
   background: var(--ink);
   border-color: var(--ink);
   color: var(--paper);
@@ -685,7 +684,7 @@ fieldset.field legend {
   font-size: 1.0625rem;
 }
 
-[role="radiogroup"][aria-invalid="true"],
+.age-grid[data-invalid="true"],
 .option-list[aria-invalid="true"],
 .option-grid[aria-invalid="true"] {
   outline: 2px dashed var(--danger);
